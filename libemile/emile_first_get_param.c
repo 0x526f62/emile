@@ -27,9 +27,13 @@ int emile_first_get_param(int fd, int *drive_num, int *second_offset,
 	if ( strncmp( (char*)firstBlock.boot_block_header.SysName+1,
 		      "Mac Bootloader", 14) == 0 )
 	{
-		*drive_num = read_short((u_int16_t*)&firstBlock.second_param_block.ioVRefNum);
-		*second_offset = read_long((u_int32_t*)&firstBlock.second_param_block.ioPosOffset);
-		*second_size = read_long(&firstBlock.second_param_block.ioReqCount);
+		u_int16_t vref = firstBlock.second_param_block.ioVRefNum;
+		u_int32_t pos_offset = firstBlock.second_param_block.ioPosOffset;
+		u_int32_t req_count = firstBlock.second_param_block.ioReqCount;
+
+		*drive_num = read_short(&vref);
+		*second_offset = read_long(&pos_offset);
+		*second_size = read_long(&req_count);
 	}
 	else
 		return EEMILE_UNKNOWN_FIRST;
