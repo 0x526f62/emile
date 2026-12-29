@@ -13,7 +13,7 @@ CFLAGS += -fpic -O2 -Os
 else
 CFLAGS += -g
 endif
-CPPFLAGS = -I$(TOP)/../libstream
+CPPFLAGS = -I$(TOP)/../libstream -I.
 
 LIBRARY = libext2.a
 
