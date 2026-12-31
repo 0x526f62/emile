@@ -6,7 +6,7 @@
 
 #include "libmap.h"
 
-int map_is_valid(map_t *map)
-{
-	return read_short((u_int16_t*)&map->drivers.Sig) == DD_SIGNATURE;
+int map_is_valid(map_t *map) {
+  u_int16_t unpack_sig = map->drivers.Sig;
+  return read_short(&unpack_sig) == DD_SIGNATURE;
 }

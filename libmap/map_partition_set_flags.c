@@ -5,10 +5,11 @@
  */
 
 #include "libmap.h"
+#include <sys/types.h>
 
-int map_partition_set_flags(map_t *map, int flags)
-{
-	write_long((u_int32_t*)&map->partition.PartStatus, flags);
+int map_partition_set_flags(map_t *map, int flags) {
+  u_int32_t unpack_PartStatus = map->partition.PartStatus;
+  write_long(&unpack_PartStatus, flags);
 
-	return 0;
+  return 0;
 }

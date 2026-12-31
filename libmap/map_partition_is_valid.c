@@ -6,7 +6,7 @@
 
 #include "libmap.h"
 
-int map_partition_is_valid(map_t *map)
-{
-	return read_short((u_int16_t*)&map->partition.Sig) == MAP_SIGNATURE;
+int map_partition_is_valid(map_t *map) {
+  u_int16_t unpack_Sig = map->partition.Sig;
+  return read_short(&unpack_Sig) == MAP_SIGNATURE;
 }

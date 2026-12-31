@@ -6,13 +6,14 @@
 
 #include "libmap.h"
 
-int map_get_partition_geometry(map_t *map, int *start, int *count)
-{
-	if (!map_partition_is_valid(map))
-		return -1;
+int map_get_partition_geometry(map_t *map, int *start, int *count) {
+  if (!map_partition_is_valid(map))
+    return -1;
 
-	*start = read_long((u_int32_t*)&map->partition.PyPartStart);
-	*count = read_long((u_int32_t*)&map->partition.PartBlkCnt);
+  u_int32_t unpack_PyPartStart = map->partition.PyPartStart;
+  u_int32_t unpack_PartBlkCnt = map->partition.PartBlkCnt;
+  *start = read_long(&unpack_PyPartStart);
+  *count = read_long(&unpack_PartBlkCnt);
 
-	return 0;
+  return 0;
 }
