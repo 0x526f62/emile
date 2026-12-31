@@ -9,23 +9,22 @@
 
 #include "libmap.h"
 
-int map_read(map_t *map, int part)
-{
-	int ret;
-	int blocksize = map->device->get_blocksize(map->device->data);
+int map_read(map_t *map, int part) {
+  int ret;
+  int blocksize = map->device->get_blocksize(map->device->data);
 
-	if (map->current == part)
-		return part;
+  if (map->current == part)
+    return part;
+  u_int32_t unpack_MapBlkCnt = map->partition.MapBlkCnt;
+  if (part > read_long(&unpack_MapBlkCnt))
+    return -1;
 
-	if (part > read_long((u_int32_t*)&map->partition.MapBlkCnt))
-		return -1;
+  ret = map->device->read_sector(map->device->data, 1 + part, &map->partition,
+                                 blocksize);
+  if (ret == -1)
+    return -1;
 
-	ret = map->device->read_sector(map->device->data, 1 + part,
-				       &map->partition, blocksize);
-	if (ret == -1)
-		return -1;
+  map->current = part;
 
-	map->current = part;
-
-	return part;
+  return part;
 }

@@ -5,16 +5,18 @@
  */
 
 #include "libmap.h"
+#include <stddef.h>
+#include <sys/types.h>
 
-int map_set_driver_number(map_t *map, int number)
-{
-	if (!map_is_valid(map))
-		return -1;
+int map_set_driver_number(map_t *map, int number) {
+  if (!map_is_valid(map))
+    return -1;
 
-	if (number >= DD_MAX_DRIVER)
-		return -1;
+  if (number >= DD_MAX_DRIVER)
+    return -1;
 
-	write_short((u_int16_t*)&map->drivers.DrvrCount, number);
+  set_packed_short_at(&map->drivers,
+                      offsetof(struct DriverDescriptor, DrvrCount), number);
 
-	return 0;
+  return 0;
 }

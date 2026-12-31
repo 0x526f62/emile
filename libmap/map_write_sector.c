@@ -12,16 +12,17 @@
 
 #include "libmap.h"
 
-int map_write_sector(map_t* map, off_t offset, char *buffer, size_t size)
-{
-	int ret;
+int map_write_sector(map_t *map, off_t offset, char *buffer, size_t size) {
+  int ret;
 
-	if (!map_partition_is_valid(map))
-		return -1;
+  if (!map_partition_is_valid(map)) {
+    return -1;
+  }
 
-	offset += read_long((u_int32_t*)&map->partition.PyPartStart);
+  u_int32_t unpack_PyPartStart = map->partition.PyPartStart;
+  offset += read_long(&unpack_PyPartStart);
 
-	ret = map->device->write_sector(map->device->data, offset, buffer, size);
+  ret = map->device->write_sector(map->device->data, offset, buffer, size);
 
-	return ret;
+  return ret;
 }

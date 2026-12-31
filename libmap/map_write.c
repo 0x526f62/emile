@@ -6,27 +6,26 @@
 
 #include <sys/types.h>
 #include <unistd.h>
+#include <string.h>
 
 #include "libmap.h"
 
-int map_write(map_t *map, int part)
-{
-	off_t offset;
-	int ret;
-	int blocksize = map->device->get_blocksize(map->device->data);
+int map_write(map_t *map, int part) {
+  off_t offset;
+  int ret;
+  int blocksize = map->device->get_blocksize(map->device->data);
 
-	if (part > map->partition.MapBlkCnt)
-		return -1;
+  if (part > map->partition.MapBlkCnt)
+    return -1;
 
-	offset = part * sizeof(struct Partition) + 
-			sizeof(struct DriverDescriptor);
+  offset = part * sizeof(struct Partition) + sizeof(struct DriverDescriptor);
 
-	ret = map->device->write_sector(map->device->data, offset / blocksize,  &map->partition,
-					sizeof(struct Partition));
-	if (ret != -1)
-		return -1;
+  ret = map->device->write_sector(map->device->data, offset / blocksize,
+                                  &map->partition, sizeof(struct Partition));
+  if (ret != -1)
+    return -1;
 
-	map->current = part;
+  map->current = part;
 
-	return part;
+  return part;
 }

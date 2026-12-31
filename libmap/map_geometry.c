@@ -5,14 +5,15 @@
  */
 
 #include "libmap.h"
+#include <sys/types.h>
 
-int map_geometry(map_t *map, int *block_size, int *block_count)
-{
-	if (!map_is_valid(map))
-		return -1;
+int map_geometry(map_t *map, int *block_size, int *block_count) {
+  if (!map_is_valid(map))
+    return -1;
+  u_int16_t unpack_BlkSize = map->drivers.BlkSize;
+  u_int32_t unpack_BlkCount = map->drivers.BlkCount;
+  *block_size = read_short(&unpack_BlkSize);
+  *block_count = read_long(&unpack_BlkCount);
 
-	*block_size = read_short((u_int16_t*)&map->drivers.BlkSize);
-	*block_count = read_long((u_int32_t*)&map->drivers.BlkCount);
-
-	return 0;
+  return 0;
 }
