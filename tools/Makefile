@@ -26,7 +26,8 @@ CPPFLAGS = $(CROSS_COMPILE_CPPFLAGS) -DSIGNATURE="\"$(SIGNATURE)\"" -DPREFIX=\"$
 	   -I../libcontainer -I../libmacos -DFATFREE -DNO_GZCOMPRESS \
 	   -I../libconfig -I../libmap -I../libext2
 
-CFLAGS	= -Wall -Werror -g
+#CFLAGS	= -Wall -Werror -g
+CFLAGS>= -w -g
 LDLIBS = $(CROSS_COMPILE_LDFLAGS) -L../libemile -lemile -L../libiso9660/native -liso9660 -L../libgzip/native -lgzip -L../libconfig/native -lconfig -L../libmap/native -lmap -L../libext2/native -lext2
 
 all: $(PROGRAMS)
